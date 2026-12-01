@@ -2,7 +2,7 @@ import { Download, ExternalLink, Tag } from 'lucide-react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { rulesCOC, getRuleById } from './data/COC_rules';
 import { COC_worlds } from './data/COC_worlds';
-import { COC_modules, getLastCOCModules, getCOCModulesById, getCOCModulesByTag } from './data/COC_items';
+import { COC_modules, getLastRogerModules, getLastSwordfishModules, getCOCModulesById, getCOCModulesByTag } from './data/COC_items';
 
 export const COCPage = () => {
     const navigate = useNavigate();
@@ -108,7 +108,45 @@ export const COCPage = () => {
             </div>
 
             <div className="grid gap-6">
-                {getLastCOCModules(2).map(module => (
+                {getLastRogerModules(2).map(module => (
+                    <article key={module.id} className="bg-white p-6 rounded-lg shadow-sm border">
+                        <div className="space-y-6">
+                            <div className="flex-1">
+                                <h2
+                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
+                                    onClick={() => navigate(`/coc/modules/${module.id}`)}
+                                >
+                                    {module.title}
+                                </h2>
+                                <p className="text-gray-600 mb-3">{module.description}</p>
+                                <p className="text-gray-600 mb-3">{"大概时长: " + module.estimatedTime}</p>
+                                <p className="text-gray-600 mb-3">{"事件年份: " + module.year}</p>
+                            </div>
+                            <div className="flex flex-wrap gap-2 mb-6">
+                                {module.tags.map(tag => (
+                                    <span
+                                        key={tag}
+                                        className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm cursor-pointer hover:bg-gray-200"
+                                        onClick={() => {
+                                            navigate('/coc/modules?tag=' + tag);
+                                        }}
+                                    >
+                                        <Tag size={12} className="inline mr-1" />
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    </article>
+                ))}
+            </div>
+
+            <div className="text-center">
+                <h2 className="text-gray-700">以下是一些剑鱼的原创模组</h2>
+            </div>
+
+            <div className="grid gap-6">
+                {getLastSwordfishModules(2).map(module => (
                     <article key={module.id} className="bg-white p-6 rounded-lg shadow-sm border">
                         <div className="space-y-6">
                             <div className="flex-1">

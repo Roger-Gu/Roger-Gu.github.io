@@ -7,7 +7,7 @@ import { getLastestBlogPosts } from './data/blogPosts';
 import { BlogPage, BlogPostDetail } from './blogs';
 import { getLatestCourses } from './data/courses';
 import { CoursesPage, CourseDetail } from './courses';
-import { getLastCOCModules } from './data/COC_items';
+import { getLastRogerModules } from './data/COC_items';
 import { COCPage, COCRuleDetail, COCWorldDetail, COCModuleDetail, COCModulePage } from './coc';
 
 const Navigation = () => {
@@ -59,7 +59,7 @@ const Navigation = () => {
 const HomePage = () => {
   const navigate = useNavigate();
   const recentPosts = getLastestBlogPosts(2);
-  const latestCOCModules = getLastCOCModules(3);
+  const latestCOCModules = getLastRogerModules(3);
   const latestCourses = getLatestCourses(2);
 
   return (

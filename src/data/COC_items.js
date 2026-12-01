@@ -581,11 +581,66 @@ export const COC_modules = [
     tags: ["COC", "模组", "第三世界", "天朝帝国", "等级2", "蒙古"],
     year: 2003
   },
+  {
+    id: -1,
+    title: "无底的泥沼，沉没的理智",
+    author: "剑鱼、蒲淞凌？",
+    description: "第三世界-西欧-第一章",
+    estimatedTime: "15小时",
+    authorWords:
+      `Of Mud and Madness`,
+    background:
+      `西欧，一片曾经孕育着人类璀璨文明的土地，经历了罗马帝国的繁荣，中世纪的黑暗，文艺复兴的曙光，两次工业革命的黎明。
+      而在西欧的人类文明逐渐步入鼎盛之时，历史的进程却忽然像是踩了急刹车一般，让这里的文明先后经历了战争、灾变、死灵等无数次的动乱，以至于1953年钢铁联盟正式撤出之时，这片满目疮痍的土地已经彻底丧失了秩序。不可名状的怪物在大路上肆意横行，人命贱如草芥，而死灵魔导国的阴影始终笼罩着每一个幸存者。另一方面，这片无主之地也在源源不断地吸引着因为各种原因无法在其他人类大国正常生活的人，只是不知道等待他们的究竟是自由，还是更可怕的末日。
+      然而在2000年初，一则来自西欧的消息开始在各个人类大国流传：“加入西欧圣域，收复人类失地，踏入非凡领域”。尽管各个国家的当局第一时间封锁了消息来源，仍不妨碍它一度成为了一个民间津津乐道的话题。
+      2003年，你们一行人怀揣着各自的目的，在相同或不同的载客点陆续登上了偷渡犯萨丹·彼得诺夫（中文名“艾卜森”）的大货车。3月30日，你们乘坐的大货车越过了钢铁联盟东斯洛伐克检查站，踏上了深入西欧腹地的旅途。
+`,
+    requirements:
+    {
+      weapon: "最大伤害14的非自动武器+4护甲，15-20枚子弹，必须是弹夹容量的倍数",
+      build: "购点550，新卡初始拥有5~15点克苏鲁神话，SAN减少超过5点以上的数值。由于新卡默认为外来者，声望技能为0",
+      special: [
+        "请给你的角色安排一个深入西欧腹地的理由，请在角色背景故事中说明 ta 如何联系上了萨丹·彼得诺夫 / 艾卜森。",
+        "战斗强度极大，但本中玩家可以获得很多魔法道具和神话成长，以此丰富游戏体验",
+        "高掉san，玩家对陷入疯狂应有一定准备",
+        "推荐技能：俄语、中文（少量）、神秘学、一定程度的战斗力（自保即可，全员战狂不必）"
+      ]
+    },
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "钢铁联盟", "线性", "战斗爽", "高撕卡率", "引入"],
+    year: 2003
+  },
+  {
+    id: -2,
+    title: "仲夏之约",
+    author: "剑鱼",
+    description: "第三世界-西欧-第二章",
+    estimatedTime: "？？？",
+    authorWords:
+      `The Midsummer Promise? Or but an Illusion?`,
+    background:
+      `未解锁，请先完成【无底的泥沼，沉没的理智】以及其后续幕间`,
+    requirements:
+    {
+      weapon: "未解锁",
+      build: "未解锁"
+    },
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "沙盒", "社交向", "引入"],
+    year: 2003
+  },
 ];
 
-export const getLastCOCModules = (count = 3) => {
-  return COC_modules.slice(Math.max(COC_modules.length - count, 0));
+export const getLastRogerModules = (count = 3) => {
+  return COC_modules
+    .filter(module => module.id >= 0)
+    .slice(-count);
 };
+
+export const getLastSwordfishModules = (count = 3) => {
+  return COC_modules
+    .filter(module => module.id < 0)
+    .slice(-count);
+}
+
 export const getCOCModulesById = (id) => {
   return COC_modules.find(module => module.id === parseInt(id));
 };

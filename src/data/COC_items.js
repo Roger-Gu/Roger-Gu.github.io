@@ -4,7 +4,7 @@ export const COC_modules = [
   {
     id: 1,
     title: "科纳猎人",
-    author: "星曦、秀林生",
+    authors: ["星曦", "秀林生"],
     description: "第二世界-科纳系列-新手村",
     estimatedTime: "7-11小时",
     authorWords:
@@ -25,7 +25,7 @@ export const COC_modules = [
   {
     id: 2,
     title: "热情富勒姆",
-    author: "星曦、秀林生",
+    authors: ["星曦", "秀林生"],
     description: "第二世界-科纳系列2",
     estimatedTime: "5-10.5小时",
     authorWords:
@@ -44,7 +44,7 @@ export const COC_modules = [
   {
     id: 3,
     title: "素雪赤心",
-    author: "星曦、秀林生",
+    authors: ["星曦", "秀林生"],
     description: "第二世界-科纳系列3",
     estimatedTime: "10-14小时",
     authorWords:
@@ -66,7 +66,7 @@ export const COC_modules = [
   {
     id: 4,
     title: "嵌在钢铁中的幽灵",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级1",
     estimatedTime: "6-10小时",
     authorWords:
@@ -97,7 +97,7 @@ export const COC_modules = [
   {
     id: 5,
     title: "小心易碎",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级2",
     estimatedTime: "11-16小时",
     authorWords:
@@ -123,7 +123,7 @@ export const COC_modules = [
   {
     id: 6,
     title: "被暴露的封存物",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级2",
     estimatedTime: "10-17.5小时",
     authorWords:
@@ -148,7 +148,7 @@ export const COC_modules = [
   {
     id: 7,
     title: "请填写您的目的地",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级3",
     estimatedTime: "9小时",
     authorWords:
@@ -178,7 +178,7 @@ export const COC_modules = [
   {
     id: 8,
     title: "消失的第8人",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-钢铁联盟-等级2",
     estimatedTime: "9.5小时",
     authorWords:
@@ -212,7 +212,7 @@ export const COC_modules = [
   {
     id: 9,
     title: "圣彼得堡的最后一束光",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级5",
     estimatedTime: "15小时",
     authorWords:
@@ -241,7 +241,7 @@ export const COC_modules = [
   {
     id: 10,
     title: "黄金之血",
-    author: "秀林生",
+    authors: ["秀林生"],
     description: "第二世界-单篇",
     estimatedTime: "8-12小时",
     authorWords:
@@ -264,7 +264,7 @@ export const COC_modules = [
   {
     id: 11,
     title: "赤色圣人窟",
-    author: "秀林生",
+    authors: ["秀林生"],
     description: "第二世界-文字秘密团-高棉系列",
     estimatedTime: "碎片化时间20小时+",
     authorWords:
@@ -289,7 +289,7 @@ export const COC_modules = [
   {
     id: 12,
     title: "高棉巨蛇",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第二世界-高棉系列2",
     estimatedTime: "11-16小时",
     authorWords:
@@ -311,7 +311,7 @@ export const COC_modules = [
   {
     id: 13,
     title: "冰封布勒兹",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第二世界-单篇",
     estimatedTime: "6-12小时",
     authorWords:
@@ -333,7 +333,7 @@ export const COC_modules = [
   {
     id: 14,
     title: "草鬼发蛊",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第二世界-单篇",
     estimatedTime: "11-15小时",
     authorWords:
@@ -356,7 +356,7 @@ export const COC_modules = [
   {
     id: 15,
     title: "千岛遗珠",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第二世界-单篇",
     estimatedTime: "7-11小时",
     authorWords:
@@ -380,7 +380,7 @@ export const COC_modules = [
   {
     id: 16,
     title: "长安未安",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级1",
     estimatedTime: "13-28小时",
     authorWords:
@@ -410,7 +410,7 @@ export const COC_modules = [
   {
     id: 17,
     title: "赤血回煞",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级2",
     estimatedTime: "9-10小时",
     authorWords:
@@ -433,7 +433,7 @@ export const COC_modules = [
   {
     id: 18,
     title: "天府桃源",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级2",
     estimatedTime: "8-11小时",
     authorWords:
@@ -459,7 +459,7 @@ export const COC_modules = [
   {
     id: 19,
     title: "蛇影幽谧",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级3",
     estimatedTime: "10-11小时",
     authorWords:
@@ -485,7 +485,7 @@ export const COC_modules = [
   {
     id: 20,
     title: "水影迷踪",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级3",
     estimatedTime: "6-12小时",
     authorWords:
@@ -509,7 +509,7 @@ export const COC_modules = [
   {
     id: 21,
     title: "东海巨缁",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级5",
     estimatedTime: "7-10小时",
     authorWords:
@@ -533,7 +533,7 @@ export const COC_modules = [
   {
     id: 22,
     title: "笔墨成祟",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级1",
     estimatedTime: "16小时",
     authorWords:
@@ -560,7 +560,7 @@ export const COC_modules = [
   {
     id: 23,
     title: "万虿噬心",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级2",
     estimatedTime: "15.5小时",
     authorWords:
@@ -581,11 +581,62 @@ export const COC_modules = [
     tags: ["COC", "模组", "第三世界", "天朝帝国", "等级2", "蒙古"],
     year: 2003
   },
+  {
+    id: -1,
+    title: "无底的泥沼，沉没的理智",
+    authors: ["剑鱼", "蒲淞凌？"],
+    description: "第三世界-西欧-第一章",
+    estimatedTime: "15小时",
+    authorWords:
+      `Of Mud and Madness`,
+    background:
+      `西欧，一片曾经孕育着人类璀璨文明的土地，经历了罗马帝国的繁荣，中世纪的黑暗，文艺复兴的曙光，两次工业革命的黎明。
+      而在西欧的人类文明逐渐步入鼎盛之时，历史的进程却忽然像是踩了急刹车一般，让这里的文明先后经历了战争、灾变、死灵等无数次的动乱，以至于1953年钢铁联盟正式撤出之时，这片满目疮痍的土地已经彻底丧失了秩序。不可名状的怪物在大路上肆意横行，人命贱如草芥，而死灵魔导国的阴影始终笼罩着每一个幸存者。另一方面，这片无主之地也在源源不断地吸引着因为各种原因无法在其他人类大国正常生活的人，只是不知道等待他们的究竟是自由，还是更可怕的末日。
+      然而在2000年初，一则来自西欧的消息开始在各个人类大国流传：“加入西欧圣域，收复人类失地，踏入非凡领域”。尽管各个国家的当局第一时间封锁了消息来源，仍不妨碍它一度成为了一个民间津津乐道的话题。
+      2003年，你们一行人怀揣着各自的目的，在相同或不同的载客点陆续登上了偷渡犯萨丹·彼得诺夫（中文名“艾卜森”）的大货车。3月30日，你们乘坐的大货车越过了钢铁联盟东斯洛伐克检查站，踏上了深入西欧腹地的旅途。
+`,
+    requirements:
+    {
+      weapon: "最大伤害14的非自动武器+4护甲，15-20枚子弹，必须是弹夹容量的倍数",
+      build: "购点550，新卡初始拥有5~15点克苏鲁神话，SAN减少超过5点以上的数值。由于新卡默认为外来者，声望技能为0",
+      special: [
+        "请给你的角色安排一个深入西欧腹地的理由，请在角色背景故事中说明 ta 如何联系上了萨丹·彼得诺夫 / 艾卜森。",
+        "战斗强度极大，但本中玩家可以获得很多魔法道具和神话成长，以此丰富游戏体验",
+        "高掉san，玩家对陷入疯狂应有一定准备",
+        "推荐技能：俄语、中文（少量）、神秘学、一定程度的战斗力（自保即可，全员战狂不必）"
+      ]
+    },
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "钢铁联盟", "线性", "战斗爽", "高撕卡率", "引入"],
+    year: 2003
+  },
+  {
+    id: -2,
+    title: "仲夏之约",
+    authors: ["剑鱼"],
+    description: "第三世界-西欧-第二章",
+    estimatedTime: "？？？",
+    authorWords:
+      `The Midsummer Promise? Or but an Illusion?`,
+    background:
+      `未解锁，请先完成【无底的泥沼，沉没的理智】以及其后续幕间`,
+    requirements:
+    {
+      weapon: "未解锁",
+      build: "未解锁"
+    },
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "沙盒", "社交向", "引入"],
+    year: 2003
+  },
 ];
 
-export const getLastCOCModules = (count = 3) => {
-  return COC_modules.slice(Math.max(COC_modules.length - count, 0));
+export const getCOCModulesByAuthor = (author) => {
+  return COC_modules.filter(module => module.authors.includes(author));
 };
+
+export const getLastCOCModulesByAuthor = (author, count = 3) => {
+  return getCOCModulesByAuthor(author).slice(-count);
+};
+
 export const getCOCModulesById = (id) => {
   return COC_modules.find(module => module.id === parseInt(id));
 };

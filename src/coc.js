@@ -3,10 +3,10 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { rulesCOC, getRuleById } from './data/COC_rules';
 import { COC_worlds } from './data/COC_worlds';
 import { COC_modules, getLastCOCModulesByAuthor, getCOCModulesById, getCOCModulesByTag, getCOCModulesByAuthor } from './data/COC_items';
-import COCDocumentLinks from './component/COCDocumentLinks';
-import COCModuleCard from './component/COCModuleCard';
-import COCRuleCard from './component/COCRuleCard';
-import COCWorldCard from './component/COCWorldCard';
+import COCDocumentLinks from './COCComponents/COCDocumentLinks';
+import COCModuleCard from './COCComponents/COCModuleCard';
+import COCRuleCard from './COCComponents/COCRuleCard';
+import COCWorldCard from './COCComponents/COCWorldCard';
 
 export const COCPage = () => {
     const navigate = useNavigate();

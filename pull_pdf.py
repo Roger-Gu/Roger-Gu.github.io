@@ -75,7 +75,7 @@ def download_google_doc_as_pdf(
         return None
 
 def main():
-    OUTPUT_FOLDER = r"C:\Roger-Gu.github.io\public\assets\pdfs\COC"
+    OUTPUT_FOLDER = r"public\assets\pdfs\COC"
     download_list = [
         {
         "filename": "第三世界.pdf",
@@ -84,7 +84,11 @@ def main():
         {
         "filename": "房规列表和第二世界.pdf",
         "url": "https://docs.google.com/document/d/113RXWoXUqL2RgTU68_KyaQYAH0H5ItiLI4UPaYE7aIs/edit?usp=sharing"
-        }
+        },
+        {
+        "filename": "剑鱼的魔幻欧洲.pdf",
+        "url": "https://docs.google.com/document/d/1THDsHVaDbuuKocPuz4BcaCRI_jF1cftiOvA4JKQL-RI/edit?usp=sharing"
+        },
     ]
     
     # Download the PDF

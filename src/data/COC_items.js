@@ -4,7 +4,7 @@ export const COC_modules = [
   {
     id: 1,
     title: "科纳猎人",
-    author: "星曦、秀林生",
+    authors: ["星曦", "秀林生"],
     description: "第二世界-科纳系列-新手村",
     estimatedTime: "7-11小时",
     authorWords:
@@ -25,7 +25,7 @@ export const COC_modules = [
   {
     id: 2,
     title: "热情富勒姆",
-    author: "星曦、秀林生",
+    authors: ["星曦", "秀林生"],
     description: "第二世界-科纳系列2",
     estimatedTime: "5-10.5小时",
     authorWords:
@@ -44,7 +44,7 @@ export const COC_modules = [
   {
     id: 3,
     title: "素雪赤心",
-    author: "星曦、秀林生",
+    authors: ["星曦", "秀林生"],
     description: "第二世界-科纳系列3",
     estimatedTime: "10-14小时",
     authorWords:
@@ -66,7 +66,7 @@ export const COC_modules = [
   {
     id: 4,
     title: "嵌在钢铁中的幽灵",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级1",
     estimatedTime: "6-10小时",
     authorWords:
@@ -97,7 +97,7 @@ export const COC_modules = [
   {
     id: 5,
     title: "小心易碎",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级2",
     estimatedTime: "11-16小时",
     authorWords:
@@ -123,7 +123,7 @@ export const COC_modules = [
   {
     id: 6,
     title: "被暴露的封存物",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级2",
     estimatedTime: "10-17.5小时",
     authorWords:
@@ -148,7 +148,7 @@ export const COC_modules = [
   {
     id: 7,
     title: "请填写您的目的地",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级3",
     estimatedTime: "9小时",
     authorWords:
@@ -178,7 +178,7 @@ export const COC_modules = [
   {
     id: 8,
     title: "消失的第8人",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-钢铁联盟-等级2",
     estimatedTime: "9.5小时",
     authorWords:
@@ -212,7 +212,7 @@ export const COC_modules = [
   {
     id: 9,
     title: "圣彼得堡的最后一束光",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-钢铁联盟-等级5",
     estimatedTime: "15小时",
     authorWords:
@@ -241,7 +241,7 @@ export const COC_modules = [
   {
     id: 10,
     title: "黄金之血",
-    author: "秀林生",
+    authors: ["秀林生"],
     description: "第二世界-单篇",
     estimatedTime: "8-12小时",
     authorWords:
@@ -264,7 +264,7 @@ export const COC_modules = [
   {
     id: 11,
     title: "赤色圣人窟",
-    author: "秀林生",
+    authors: ["秀林生"],
     description: "第二世界-文字秘密团-高棉系列",
     estimatedTime: "碎片化时间20小时+",
     authorWords:
@@ -289,7 +289,7 @@ export const COC_modules = [
   {
     id: 12,
     title: "高棉巨蛇",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第二世界-高棉系列2",
     estimatedTime: "11-16小时",
     authorWords:
@@ -311,7 +311,7 @@ export const COC_modules = [
   {
     id: 13,
     title: "冰封布勒兹",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第二世界-单篇",
     estimatedTime: "6-12小时",
     authorWords:
@@ -333,7 +333,7 @@ export const COC_modules = [
   {
     id: 14,
     title: "草鬼发蛊",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第二世界-单篇",
     estimatedTime: "11-15小时",
     authorWords:
@@ -356,7 +356,7 @@ export const COC_modules = [
   {
     id: 15,
     title: "千岛遗珠",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第二世界-单篇",
     estimatedTime: "7-11小时",
     authorWords:
@@ -380,7 +380,7 @@ export const COC_modules = [
   {
     id: 16,
     title: "长安未安",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级1",
     estimatedTime: "13-28小时",
     authorWords:
@@ -410,7 +410,7 @@ export const COC_modules = [
   {
     id: 17,
     title: "赤血回煞",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级2",
     estimatedTime: "9-10小时",
     authorWords:
@@ -433,7 +433,7 @@ export const COC_modules = [
   {
     id: 18,
     title: "天府桃源",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级2",
     estimatedTime: "8-11小时",
     authorWords:
@@ -459,7 +459,7 @@ export const COC_modules = [
   {
     id: 19,
     title: "蛇影幽谧",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级3",
     estimatedTime: "10-11小时",
     authorWords:
@@ -485,7 +485,7 @@ export const COC_modules = [
   {
     id: 20,
     title: "水影迷踪",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级3",
     estimatedTime: "6-12小时",
     authorWords:
@@ -509,7 +509,7 @@ export const COC_modules = [
   {
     id: 21,
     title: "东海巨缁",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级5",
     estimatedTime: "7-10小时",
     authorWords:
@@ -533,7 +533,7 @@ export const COC_modules = [
   {
     id: 22,
     title: "笔墨成祟",
-    author: "狸十二、秀林生",
+    authors: ["狸十二", "秀林生"],
     description: "第三世界-天朝帝国-等级1",
     estimatedTime: "16小时",
     authorWords:
@@ -560,7 +560,7 @@ export const COC_modules = [
   {
     id: 23,
     title: "万虿噬心",
-    author: "秀林生、狸十二",
+    authors: ["秀林生", "狸十二"],
     description: "第三世界-天朝帝国-等级2",
     estimatedTime: "15.5小时",
     authorWords:
@@ -584,7 +584,7 @@ export const COC_modules = [
   {
     id: -1,
     title: "无底的泥沼，沉没的理智",
-    author: "剑鱼、蒲淞凌？",
+    authors: ["剑鱼", "蒲淞凌？"],
     description: "第三世界-西欧-第一章",
     estimatedTime: "15小时",
     authorWords:
@@ -612,7 +612,7 @@ export const COC_modules = [
   {
     id: -2,
     title: "仲夏之约",
-    author: "剑鱼",
+    authors: ["剑鱼"],
     description: "第三世界-西欧-第二章",
     estimatedTime: "？？？",
     authorWords:
@@ -629,17 +629,13 @@ export const COC_modules = [
   },
 ];
 
-export const getLastRogerModules = (count = 3) => {
-  return COC_modules
-    .filter(module => module.id >= 0)
-    .slice(-count);
+export const getCOCModulesByAuthor = (author) => {
+  return COC_modules.filter(module => module.authors.includes(author));
 };
 
-export const getLastSwordfishModules = (count = 3) => {
-  return COC_modules
-    .filter(module => module.id < 0)
-    .slice(-count);
-}
+export const getLastCOCModulesByAuthor = (author, count = 3) => {
+  return getCOCModulesByAuthor(author).slice(-count);
+};
 
 export const getCOCModulesById = (id) => {
   return COC_modules.find(module => module.id === parseInt(id));

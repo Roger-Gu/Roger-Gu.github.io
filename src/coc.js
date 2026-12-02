@@ -1,8 +1,12 @@
-import { Download, ExternalLink, Tag } from 'lucide-react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Tag } from 'lucide-react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { rulesCOC, getRuleById } from './data/COC_rules';
 import { COC_worlds } from './data/COC_worlds';
-import { COC_modules, getLastRogerModules, getLastSwordfishModules, getCOCModulesById, getCOCModulesByTag } from './data/COC_items';
+import { COC_modules, getLastCOCModulesByAuthor, getCOCModulesById, getCOCModulesByTag, getCOCModulesByAuthor } from './data/COC_items';
+import COCDocumentLinks from './component/COCDocumentLinks';
+import COCModuleCard from './component/COCModuleCard';
+import COCRuleCard from './component/COCRuleCard';
+import COCWorldCard from './component/COCWorldCard';
 
 export const COCPage = () => {
     const navigate = useNavigate();
@@ -18,38 +22,11 @@ export const COCPage = () => {
             </div>
             <div className="grid gap-6">
                 {rulesCOC.map(rule => (
-                    <div key={rule.id} className="bg-white p-6 rounded-lg shadow-sm border">
-                        <div className="flex flex-wrap justify-between items-center mb-4">
-                            <div className="flex-1">
-                                <h2
-                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
-                                    onClick={() => navigate(`/coc/rules/${rule.id}`)}
-                                >
-                                    {rule.title}
-                                </h2>
-                                <p className="text-gray-600 mb-3">{rule.description}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-2 ml-4 mb-2">
-                                <a
-                                    href={rule.pdfUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center space-x-1 bg-blue-100 text-blue-700 px-3 py-2 rounded-md hover:bg-blue-200 transition-colors"
-                                >
-                                    <ExternalLink size={16} />
-                                    <span>View PDF</span>
-                                </a>
-                                <a
-                                    href={rule.pdfUrl}
-                                    download
-                                    className="flex items-center space-x-1 bg-green-100 text-green-700 px-3 py-2 rounded-md hover:bg-green-200 transition-colors"
-                                >
-                                    <Download size={16} />
-                                    <span>Download</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    <COCRuleCard
+                        key={rule.id}
+                        rule={rule}
+                        onTitleClick={() => navigate(`/coc/rules/${rule.id}`)}
+                    />
                 ))}
             </div>
 
@@ -59,47 +36,11 @@ export const COCPage = () => {
 
             <div className="grid gap-6">
                 {COC_worlds.map(world => (
-                    <div key={world.id} className="bg-white p-6 rounded-lg shadow-sm border">
-                        <div className="flex flex-wrap justify-between items-center mb-4">
-                            <div className="flex-1">
-                                <h2
-                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
-                                    onClick={() => navigate(`/coc/worlds/${world.id}`)}
-                                >
-                                    {world.title}
-                                </h2>
-                                <p className="text-gray-600 mb-3">{world.description}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-2 ml-4 mb-2">
-                                <a
-                                    href={world.pdfUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center space-x-1 bg-blue-100 text-blue-700 px-3 py-2 rounded-md hover:bg-blue-200 transition-colors"
-                                >
-                                    <ExternalLink size={16} />
-                                    <span>View PDF</span>
-                                </a>
-                                <a
-                                    href={world.pdfUrl}
-                                    download
-                                    className="flex items-center space-x-1 bg-green-100 text-green-700 px-3 py-2 rounded-md hover:bg-green-200 transition-colors"
-                                >
-                                    <Download size={16} />
-                                    <span>Download</span>
-                                </a>
-                                <a
-                                    href={world.googleDocUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center space-x-1 bg-yellow-100 text-yellow-700 px-3 py-2 rounded-md hover:bg-yellow-200 transition-colors"
-                                >
-                                    <ExternalLink size={16} />
-                                    <span>Google Doc</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    <COCWorldCard
+                        key={world.id}
+                        world={world}
+                        onTitleClick={() => navigate(`/coc/worlds/${world.id}`)}
+                    />
                 ))}
             </div>
 
@@ -108,36 +49,12 @@ export const COCPage = () => {
             </div>
 
             <div className="grid gap-6">
-                {getLastRogerModules(2).map(module => (
-                    <article key={module.id} className="bg-white p-6 rounded-lg shadow-sm border">
-                        <div className="space-y-6">
-                            <div className="flex-1">
-                                <h2
-                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
-                                    onClick={() => navigate(`/coc/modules/${module.id}`)}
-                                >
-                                    {module.title}
-                                </h2>
-                                <p className="text-gray-600 mb-3">{module.description}</p>
-                                <p className="text-gray-600 mb-3">{"大概时长: " + module.estimatedTime}</p>
-                                <p className="text-gray-600 mb-3">{"事件年份: " + module.year}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {module.tags.map(tag => (
-                                    <span
-                                        key={tag}
-                                        className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm cursor-pointer hover:bg-gray-200"
-                                        onClick={() => {
-                                            navigate('/coc/modules?tag=' + tag);
-                                        }}
-                                    >
-                                        <Tag size={12} className="inline mr-1" />
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </article>
+                {getLastCOCModulesByAuthor('秀林生', 2).map(module => (
+                    <COCModuleCard
+                        key={module.id}
+                        module={module}
+                        onTagClick={tag => navigate('/coc/modules?tag=' + tag)}
+                    />
                 ))}
             </div>
 
@@ -146,36 +63,12 @@ export const COCPage = () => {
             </div>
 
             <div className="grid gap-6">
-                {getLastSwordfishModules(2).map(module => (
-                    <article key={module.id} className="bg-white p-6 rounded-lg shadow-sm border">
-                        <div className="space-y-6">
-                            <div className="flex-1">
-                                <h2
-                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
-                                    onClick={() => navigate(`/coc/modules/${module.id}`)}
-                                >
-                                    {module.title}
-                                </h2>
-                                <p className="text-gray-600 mb-3">{module.description}</p>
-                                <p className="text-gray-600 mb-3">{"大概时长: " + module.estimatedTime}</p>
-                                <p className="text-gray-600 mb-3">{"事件年份: " + module.year}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {module.tags.map(tag => (
-                                    <span
-                                        key={tag}
-                                        className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm cursor-pointer hover:bg-gray-200"
-                                        onClick={() => {
-                                            navigate('/coc/modules?tag=' + tag);
-                                        }}
-                                    >
-                                        <Tag size={12} className="inline mr-1" />
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </article>
+                {getLastCOCModulesByAuthor('剑鱼', 2).map(module => (
+                    <COCModuleCard
+                        key={module.id}
+                        module={module}
+                        onTagClick={tag => navigate('/coc/modules?tag=' + tag)}
+                    />
                 ))}
             </div>
 
@@ -215,25 +108,7 @@ export const COCRuleDetail = () => {
                         <h1 className="text-3xl font-bold text-gray-900 mb-2">{rule.title}</h1>
                         <p className="text-gray-600 mb-4">{rule.description}</p>
                     </div>
-                    <div className="flex flex-wrap gap-2 ml-4 mb-2">
-                        <a
-                            href={rule.pdfUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-1 bg-blue-100 text-blue-700 px-3 py-2 rounded-md hover:bg-blue-200 transition-colors"
-                        >
-                            <ExternalLink size={16} />
-                            <span>View PDF</span>
-                        </a>
-                        <a
-                            href={rule.pdfUrl}
-                            download
-                            className="flex items-center space-x-1 bg-green-100 text-green-700 px-3 py-2 rounded-md hover:bg-green-200 transition-colors"
-                        >
-                            <Download size={16} />
-                            <span>Download</span>
-                        </a>
-                    </div>
+                    <COCDocumentLinks pdfUrl={rule.pdfUrl} />
                 </div>
             </div>
         </div>
@@ -266,34 +141,11 @@ export const COCWorldDetail = () => {
                         <h1 className="text-3xl font-bold text-gray-900 mb-2">{world.title}</h1>
                         <p className="text-gray-600 mb-4">{world.description}</p>
                     </div>
-                    <div className="flex flex-wrap space-x-2 ml-4">
-                        <a
-                            href={world.pdfUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-1 bg-blue-100 text-blue-700 px-3 py-2 rounded-md hover:bg-blue-200 transition-colors"
-                        >
-                            <ExternalLink size={16} />
-                            <span>View PDF</span>
-                        </a>
-                        <a
-                            href={world.pdfUrl}
-                            download
-                            className="flex items-center space-x-1 bg-green-100 text-green-700 px-3 py-2 rounded-md hover:bg-green-200 transition-colors"
-                        >
-                            <Download size={16} />
-                            <span>Download</span>
-                        </a>
-                        <a
-                            href={world.googleDocUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-1 bg-yellow-100 text-yellow-700 px-3 py-2 rounded-md hover:bg-yellow-200 transition-colors"
-                        >
-                            <ExternalLink size={16} />
-                            <span>Google Doc</span>
-                        </a>
-                    </div>
+                    <COCDocumentLinks
+                        pdfUrl={world.pdfUrl}
+                        googleDocUrl={world.googleDocUrl}
+                        className="flex flex-wrap space-x-2 ml-4"
+                    />
                 </div>
             </div>
             <div className="text-center">
@@ -301,35 +153,14 @@ export const COCWorldDetail = () => {
             </div>
             <div className="space-y-6">
                 {displayModules.map(module => (
-                    <article key={module.id} className="bg-white p-6 rounded-lg shadow-sm border">
-                        <div className="space-y-6">
-                            <div className="flex-1">
-                                <h2
-                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
-                                    onClick={() => navigate(`/coc/modules/${module.id}`)}
-                                >
-                                    {module.title}
-                                </h2>
-                                <p className="text-gray-600 mb-3">{module.description}</p>
-                                <p className="text-gray-600 mb-3">{"大概时长: " + module.estimatedTime}</p>
-                                <p className="text-gray-600 mb-3">{"事件年份: " + module.year}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {module.tags.map(tag => (
-                                    <span
-                                        key={tag}
-                                        className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-blue-200"
-                                        onClick={() => {
-                                            navigate('/coc/modules?tag=' + tag);
-                                        }}
-                                    >
-                                        <Tag size={12} className="inline mr-1" />
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </article>
+                    <COCModuleCard
+                        key={module.id}
+                        module={module}
+                        tagClassName="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-blue-200"
+                        onTagClick={tag => {
+                            navigate('/coc/modules?tag=' + tag);
+                        }}
+                    />
                 ))}
             </div>
         </div>
@@ -339,22 +170,30 @@ export const COCWorldDetail = () => {
 export const COCModulePage = () => {
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
-    // Get current tag from URL
     const selectedTag = searchParams.get("tag") || null;
+    const selectedAuthor = searchParams.get("author") || null;
 
-    const displayModules = selectedTag
-        ? getCOCModulesByTag(selectedTag)
-        : COC_modules;
+    const displayModules = selectedAuthor
+        ? getCOCModulesByAuthor(selectedAuthor)
+        : selectedTag
+            ? getCOCModulesByTag(selectedTag)
+            : COC_modules;
 
     return (
         <div className="space-y-8">
             <div className="text-center">
                 <h1 className="text-3xl font-bold text-gray-900 mb-4">
-                    {selectedTag ? `Modules tagged "${selectedTag}"` : 'Modules'}
+                    {selectedAuthor
+                        ? `Modules by "${selectedAuthor}"`
+                        : selectedTag
+                            ? `Modules tagged "${selectedTag}"`
+                            : 'Modules'}
                 </h1>
-                <p className="text-gray-600">秀林生原创系列</p>
+                <p className="text-gray-600">
+                    {selectedAuthor ? `${selectedAuthor}原创系列` : '秀林生原创系列'}
+                </p>
 
-                {selectedTag ?
+                {selectedTag || selectedAuthor ?
                     (
                         <button
                             onClick={() => {
@@ -378,36 +217,14 @@ export const COCModulePage = () => {
 
             <div className="space-y-6">
                 {displayModules.map(module => (
-                    <article key={module.id} className="bg-white p-6 rounded-lg shadow-sm border">
-                        <div className="space-y-6">
-                            <div className="flex-1">
-                                <h2
-                                    className="text-2xl font-semibold text-gray-900 mb-2 cursor-pointer hover:text-green-600"
-                                    onClick={() => navigate(`/coc/modules/${module.id}`)}
-                                >
-                                    {module.title}
-                                </h2>
-                                <p className="text-gray-600 mb-3">{module.description}</p>
-                                <p className="text-gray-600 mb-3">{"大概时长: " + module.estimatedTime}</p>
-                                <p className="text-gray-600 mb-3">{"事件年份: " + module.year}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {module.tags.map(tag => (
-                                    <span
-                                        key={tag}
-                                        className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm cursor-pointer hover:bg-gray-200"
-                                        onClick={() => {
-                                            setSearchParams({ tag });
-                                            window.scrollTo(0, 0);
-                                        }}
-                                    >
-                                        <Tag size={12} className="inline mr-1" />
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </article>
+                    <COCModuleCard
+                        key={module.id}
+                        module={module}
+                        onTagClick={tag => {
+                            setSearchParams({ tag });
+                            window.scrollTo(0, 0);
+                        }}
+                    />
                 ))}
             </div>
         </div>
@@ -436,7 +253,19 @@ export const COCModuleDetail = () => {
 
             <article className="bg-white p-8 rounded-lg shadow-sm border">
                 <h1 className="text-3xl font-bold text-gray-900 mb-4">{module.title}</h1>
-                <p className="text-right text-gray-600 mb-4">{module.author}</p>
+                <p className="text-right text-gray-600 mb-4">
+                    {module.authors.map((author, index) => (
+                        <span key={`${author}-${index}`}>
+                            {index > 0 && '、'}
+                            <Link
+                                to={`/coc/modules?author=${encodeURIComponent(author)}`}
+                                className="text-gray-600 hover:text-blue-600"
+                            >
+                                {author}
+                            </Link>
+                        </span>
+                    ))}
+                </p>
                 <p className="text-gray-600 mb-6">{module.description}</p>
                 <p className="text-gray-600 mb-3">{"大概时长: " + module.estimatedTime}</p>
 

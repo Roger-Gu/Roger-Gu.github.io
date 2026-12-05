@@ -624,8 +624,44 @@ export const COC_modules = [
       weapon: "未解锁",
       build: "未解锁"
     },
-    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "沙盒", "社交向", "引入"],
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "沙盒", "社交", "引入"],
     year: 2003
+  },
+  {
+    id: -3,
+    title: "为了文明的进步",
+    authors: ["剑鱼"],
+    description: "第三世界-西欧-第三章",
+    estimatedTime: "？？？",
+    authorWords:
+      `Advancement, at what cost?`,
+    background:
+      `未解锁，请先完成【仲夏之约】以及其后续幕间`,
+    requirements:
+    {
+      weapon: "未解锁",
+      build: "未解锁"
+    },
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "谍战", "社交", "调查", "引入"],
+    year: 2005
+  },
+  {
+    id: -4,
+    title: "潮落风息之时",
+    authors: ["剑鱼"],
+    description: "第三世界-西欧-第四章",
+    estimatedTime: "？？？",
+    authorWords:
+      `When the tides recede, you better run, FAST`,
+    background:
+      `未解锁，请先完成【无底的泥沼，沉没的理智】以及其后续幕间`,
+    requirements:
+    {
+      weapon: "未解锁",
+      build: "未解锁"
+    },
+    tags: ["COC", "模组", "第三世界", "剑鱼的魔幻欧洲", "剑与枪与魔法", "战斗爽", "城池攻防", "战地策略", "引入"],
+    year: 2008
   },
 ];
 
